@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7110
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.designgovernorisic7110.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7110")
+  (:iri-base "https://itonami.cloud/ns/design-governor-isic-7110#")
+
+  (class :design-governor-isic-7110/CommissionIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:design-governor-isic-7110/DomainGovernedArtifact])
+    (:primary-key :design-governor-isic-7110/entityId)
+    (:required [:design-governor-isic-7110/entityId :design-governor-isic-7110/projectTitle :design-governor-isic-7110/submitterName :design-governor-isic-7110/jurisdictionCode :design-governor-isic-7110/submittedAt :design-governor-isic-7110/isUrgent])
+    (:invariant "A phase may only advance when no unacknowledged critical directive exists and all verification checks have passed.")
+    (:meaning "Supervising authority that governs superstep progression, interrupt handling, and phase transitions for the ISIC 7110 practice actor."))
+
+  (class :design-governor-isic-7110/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:design-governor-isic-7110/DomainGovernedArtifact])
+    (:primary-key :design-governor-isic-7110/entityId)
+    (:required [:design-governor-isic-7110/entityId :design-governor-isic-7110/assessmentStatus :design-governor-isic-7110/codeComplianceScore :design-governor-isic-7110/licensureVerified :design-governor-isic-7110/assessedAt :design-governor-isic-7110/findingCount])
+    (:invariant "A commission cannot reach certification delivery without a passing design verification linked to its regulatory assessment.")
+    (:meaning "Tracks the full lifecycle of a commission from intake through assessment, verification, and certification delivery."))
+
+  (class :design-governor-isic-7110/DesignVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:design-governor-isic-7110/DomainGovernedArtifact])
+    (:primary-key :design-governor-isic-7110/entityId)
+    (:required [:design-governor-isic-7110/entityId :design-governor-isic-7110/verificationMethod :design-governor-isic-7110/passRate :design-governor-isic-7110/simulationRuns :design-governor-isic-7110/verifiedAt :design-governor-isic-7110/isCertifiable])
+    (:invariant "Design verification cannot begin unless licensureVerified is true and codeComplianceScore exceeds the jurisdiction threshold.")
+    (:meaning "Enforces jurisdiction-specific building code and licensure compliance before allowing design verification to proceed."))
+
+  (class :design-governor-isic-7110/CertificationDelivery
+    (:extends [:kotoba/Resource])
+    (:implements [:design-governor-isic-7110/DomainGovernedArtifact])
+    (:primary-key :design-governor-isic-7110/entityId)
+    (:required [:design-governor-isic-7110/entityId :design-governor-isic-7110/certificateNumber :design-governor-isic-7110/issuingAuthority :design-governor-isic-7110/issuedAt :design-governor-isic-7110/expiryDate :design-governor-isic-7110/isRevoked])
+    (:invariant "Once a certification is issued, its certificateNumber and issuedAt fields are immutable; only isRevoked may change.")
+    (:meaning "Immutable audit record of all certifications issued, revoked, or expired within the practice."))
+
+  (class :design-governor-isic-7110/PracticePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:design-governor-isic-7110/DomainGovernedArtifact])
+    (:primary-key :design-governor-isic-7110/entityId)
+    (:required [:design-governor-isic-7110/entityId :design-governor-isic-7110/phaseName :design-governor-isic-7110/superstepCount :design-governor-isic-7110/startedAt :design-governor-isic-7110/isBlocked :design-governor-isic-7110/checkpointRef])
+    (:invariant "Every superstep must write a checkpointRef before yielding control; a missing checkpointRef blocks phase advancement.")
+    (:meaning "Datomic or in-memory persistence boundary that allows the governor loop to resume after interrupts or failures."))
+
+  (class :design-governor-isic-7110/GovernorDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:design-governor-isic-7110/DomainGovernedArtifact])
+    (:primary-key :design-governor-isic-7110/entityId)
+    (:required [:design-governor-isic-7110/entityId :design-governor-isic-7110/directiveType :design-governor-isic-7110/rationale :design-governor-isic-7110/issuedAt :design-governor-isic-7110/isAcknowledged :design-governor-isic-7110/severityLevel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A directive issued by the Design Governor to control, interrupt, or advance a practice phase."))
+
+  (relation :design-governor-isic-7110/commissionHasAssessment
+    (:from :design-governor-isic-7110/CommissionIntake)
+    (:to :design-governor-isic-7110/RegulatoryAssessment)
+    (:foreign-key :design-governor-isic-7110/entityId))
+
+  (relation :design-governor-isic-7110/assessmentFeedsVerification
+    (:from :design-governor-isic-7110/RegulatoryAssessment)
+    (:to :design-governor-isic-7110/DesignVerification)
+    (:foreign-key :design-governor-isic-7110/entityId))
+
+  (relation :design-governor-isic-7110/verificationYieldsCertification
+    (:from :design-governor-isic-7110/DesignVerification)
+    (:to :design-governor-isic-7110/CertificationDelivery)
+    (:foreign-key :design-governor-isic-7110/entityId))
+
+  (relation :design-governor-isic-7110/phaseTracksCommission
+    (:from :design-governor-isic-7110/PracticePhase)
+    (:to :design-governor-isic-7110/CommissionIntake)
+    (:foreign-key :design-governor-isic-7110/entityId))
+
+  (relation :design-governor-isic-7110/directiveGovernsPhase
+    (:from :design-governor-isic-7110/GovernorDirective)
+    (:to :design-governor-isic-7110/PracticePhase)
+    (:foreign-key :design-governor-isic-7110/entityId))
+
+  (action :design-governor-isic-7110/submit-commission
+    (:target :design-governor-isic-7110/CommissionIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new commission intake record and triggers the initial governor superstep."))
+
+  (action :design-governor-isic-7110/run-regulatory-assessment
+    (:target :design-governor-isic-7110/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a per-jurisdiction building code and licensure assessment for a commission."))
+
+  (action :design-governor-isic-7110/execute-design-verification
+    (:target :design-governor-isic-7110/DesignVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Launches CAE or physical-probe verification runs against a design artifact."))
+
+  (action :design-governor-isic-7110/issue-certification
+    (:target :design-governor-isic-7110/CertificationDelivery)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a final certification artifact upon successful verification completion."))
+
+  (action :design-governor-isic-7110/emit-governor-directive
+    (:target :design-governor-isic-7110/GovernorDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a halt, advance, escalate, or override directive to the Design Governor runtime."))
+
+  (action :design-governor-isic-7110/advance-practice-phase
+    (:target :design-governor-isic-7110/PracticePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the practice lifecycle to the next phase after governor approval."))
+
+)
