@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CommissionIntake } from './CommissionIntake.js';
-import type { GovernorDirective } from './GovernorDirective.js';
+import type { Isic7110ConceptNode } from './Isic7110ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PracticePhase {
+export namespace Isic7110CrosswalkEdge {
   export type PropertyKeys =
-    | 'checkpointRef'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocked'
-    | 'phaseName'
-    | 'startedAt'
-    | 'superstepCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly commissions: CommissionIntake.ObjectSet;
-    readonly directive: $SingleLinkAccessor<GovernorDirective>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic7110ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckpointRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkpointRef: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace PracticePhase {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace PracticePhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocked'
+     *   display name: 'MappingRelation'
      */
-    readonly isBlocked: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuperstepCount'
+     *   display name: 'TargetConceptCode'
      */
-    readonly superstepCount: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace PracticePhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PracticePhase, PracticePhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7110CrosswalkEdge, Isic7110CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticePhase.Props = keyof PracticePhase.Props,
-  > = $Osdk.Instance<PracticePhase, OPTIONS, K>;
+    K extends keyof Isic7110CrosswalkEdge.Props = keyof Isic7110CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic7110CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticePhase.Props = keyof PracticePhase.Props,
+    K extends keyof Isic7110CrosswalkEdge.Props = keyof Isic7110CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PracticePhase extends $ObjectTypeDefinition {
+export interface Isic7110CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PracticePhase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7110CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PracticePhase.ObjectSet;
-    props: PracticePhase.Props;
-    linksType: PracticePhase.Links;
-    strictProps: PracticePhase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PracticePhase';
-    description: 'A named phase in the design-governor superstep loop tracking progression through the practice lifecycle.';
-    displayName: 'Practice Phase';
+    objectSet: Isic7110CrosswalkEdge.ObjectSet;
+    props: Isic7110CrosswalkEdge.Props;
+    linksType: Isic7110CrosswalkEdge.Links;
+    strictProps: Isic7110CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic7110CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-7110 concepts to external registries.';
+    displayName: 'ISIC-7110 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface PracticePhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      commissions: $ObjectMetadata.Link<CommissionIntake, true>;
-      directive: $ObjectMetadata.Link<GovernorDirective, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic7110ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckpointRef'
+       *   display name: 'CanonicalTargetId'
        */
-      checkpointRef: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface PracticePhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface PracticePhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocked'
+       *   display name: 'MappingRelation'
        */
-      isBlocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuperstepCount'
+       *   display name: 'TargetConceptCode'
        */
-      superstepCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface PracticePhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PracticePhase';
+    rid: 'ri.Isic7110CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PracticePhase = {
+export const Isic7110CrosswalkEdge = {
   type: 'object',
-  apiName: 'PracticePhase',
+  apiName: 'Isic7110CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PracticePhase',
+    rid: 'ri.Isic7110CrosswalkEdge',
   },
-} satisfies PracticePhase & { internalDoNotUseMetadata: { rid: string } } as PracticePhase;
+} satisfies Isic7110CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic7110CrosswalkEdge;
